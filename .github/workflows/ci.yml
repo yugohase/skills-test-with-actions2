@@ -23,6 +23,22 @@ jobs:
 
       - name: Run markdown lint
         run: |
+          npm install remark-cli remark-preset-lint-consistent
+          npx remark .  --use remark-preset-lint-consistent --frail
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: remark-lint-report
+          path: remark-lint-report.json
+
+  # Upload lint result
+  upload-report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run markdown lint
+        run: |
           npm install remark-cli remark-preset-lint-consistent vfile-reporter-json
           npx remark . --use remark-preset-lint-consistent --report vfile-reporter-json 2> remark-lint-report.json
 
