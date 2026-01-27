@@ -29,4 +29,4 @@ Managed multiple _asynchronous teams_ in the development, maintenance, and relea
 
 ## Test
 
-_Emphasis test_
+*Emphasis test*
